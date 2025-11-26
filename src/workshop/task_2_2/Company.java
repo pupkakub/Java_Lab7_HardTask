@@ -1,19 +1,14 @@
 package workshop.task_2_2;
 
-import sun.reflect.generics.reflectiveObjects.NotImplementedException;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Created by olenasyrota on 6/28/16.
- */
 public class Company {
 
     private final String name;
+    // замість циклу for використано Stream API та flatMap для збору всіх замовлень усіх клієнтів у один список
     private final List<Customer> customers = new ArrayList<>();
-    // suppliers are array based.
     private Supplier[] suppliers = new Supplier[0];
 
     public Company(String name) {
@@ -33,13 +28,17 @@ public class Company {
     }
 
     public List<Order> getOrders() {
-        assert (false);// Refactor this code to use lambdas
+        return this.customers.stream()
+                .flatMap(customer -> customer.getOrders().stream())
+                .collect(Collectors.toList());
+    }
 
-        List<Order> orders = new ArrayList<Order>();
-        for (Customer customer : this.customers) {
-            orders.addAll(customer.getOrders());
-        }
-        return orders;
+    public Customer getCustomerNamed(String name) {
+        // реалізація пошуку клієнта за ім'ям через Stream API та filter, повертає null, якщо клієнта немає
+        return this.customers.stream()
+                .filter(customer -> customer.getName().equals(name))
+                .findFirst()
+                .orElse(null);
     }
 
     public Customer getMostRecentCustomer() {
@@ -47,9 +46,6 @@ public class Company {
     }
 
     public void addSupplier(Supplier supplier) {
-        // need to replace the current array of suppliers with another, larger array
-        // Of course, normally one would not use an array.
-
         final Supplier[] currentSuppliers = this.suppliers;
         this.suppliers = new Supplier[currentSuppliers.length + 1];
         System.arraycopy(currentSuppliers, 0, this.suppliers, 0, currentSuppliers.length);
@@ -58,9 +54,5 @@ public class Company {
 
     public Supplier[] getSuppliers() {
         return this.suppliers;
-    }
-
-    public Customer getCustomerNamed(String name) {
-        throw new NotImplementedException();
     }
 }

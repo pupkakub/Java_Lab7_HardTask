@@ -1,19 +1,12 @@
 package workshop.task_2_2;
 
-import sun.reflect.generics.reflectiveObjects.NotImplementedException;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Function;
 
-/**
- * Created by olenasyrota on 6/28/16.
- */
 public class Customer {
 
     private final String name;
     private final String city;
-
     private final List<Order> orders = new ArrayList<>();
 
     public Customer(String name, String city) {
@@ -38,10 +31,18 @@ public class Customer {
     }
 
     public double getTotalOrderValue() {
-        throw new NotImplementedException();
+    // обчислення загальної вартості всіх замовлень клієнта через Stream API та mapToDouble
+        return this.orders.stream()
+                .mapToDouble(Order::getValue)
+                .sum();
     }
 
     public double getMostExpensiveItemValue() {
-        throw new NotImplementedException();
+    // знаходження найдорожчого товару серед всіх замовлень клієнта через Stream API та max
+    // якщо замовлень немає, повертає 0.0
+        return this.orders.stream()
+                .mapToDouble(Order::getMostExpensiveItemValue)
+                .max()
+                .orElse(0.0);
     }
 }

@@ -1,10 +1,5 @@
 package workshop.task_2_2;
 
-import java.util.function.Function;
-
-/**
- * Created by olenasyrota on 6/28/16.
- */
 public class LineItem {
 
     private String name;
